@@ -143,11 +143,42 @@ int diameter(Node *root)
         return 0;
     }
     // rec case: added + 1 for the root node
-    int D1 = height(root->left) + height(root->right) + 1; 
+    int D1 = height(root->left) + height(root->right) + 1;
     int D2 = diameter(root->left);
     int D3 = diameter(root->right);
 
     return max(D1, max(D2, D3));
+}
+
+// Diameter optimized
+
+class HDPair
+{
+public:
+    int height;
+    int diameter;
+};
+
+HDPair optDiameter(node *root)
+{
+    HDPair p;
+    if (root == NULL)
+    {
+        p.height = p.diameter = 0;
+        return p;
+    }
+
+    //otherwise
+    HDPair Left = optDiameter(root->left);
+    HDPair Right= optDiameter(root->right);
+    p.height = max(Left.height, Right.height) + 1;
+
+    int D1 = Left.height + Right.height;
+    int D2 = Left.diameter;
+    int D3 = Right.diameter;
+
+    p.diameter = max(D1 max(D2,D3));
+    return p;
 }
 
 /*Level Order traversal
@@ -212,6 +243,8 @@ int main()
     printpostOrder(root);
     cout << endl;
 
+    cout <<"Optimized Diameter is" << optDiameter(root).diameter<<endl;
+
     int treeHeight = height(root);
     cout << "Height of the tree: " << treeHeight << endl;
     cout << endl;
@@ -224,7 +257,7 @@ int main()
     printlevelOrder(root);
     cout << endl;
 
-    // NOTE: levelOrderBuild expects a separate level-order input stream, 
+    // NOTE: levelOrderBuild expects a separate level-order input stream,
     // so if you want to test it, feed it its own input data separately.
     // root = levelOrderBuild();
     // cout << "levelorder build: \n";
